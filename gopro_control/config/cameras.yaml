@@ -1,0 +1,48 @@
+# gopro_control camera configuration.
+#
+# Launch with:   ros2 launch gopro_control gopro_control.launch.py
+#    or:         ros2 launch gopro_control gopro_control.launch.py config:=/path/to/this.yaml secrets:=/path/to/secrets.yaml
+# Check first:   ros2 run gopro_control gopro_check --config /path/to/this.yaml
+#
+# Passwords and COHN certificates go in a separate secrets file
+# (see cameras_secrets.example.yaml); it is merged on top of this one.
+
+gopro_control:
+  ros__parameters:
+    # Cameras to use, in this order. Every name needs an entry under `cameras:`.
+    camera_names: ["GoPro1XAL", "GoPro2XAL"]
+
+    http_timeout: 5.0          # seconds per HTTP request
+    keep_alive_period: 3.0     # seconds between keep-alive / reconnect checks
+    publish_events: true       # publish one RecordEvent per start/stop on ~/record_events
+    sync_camera_clocks: false  # reserved for future camera clock sync (not implemented)
+
+    cameras:
+      # --- Wired USB -------------------------------------------------------
+      # URL is derived from the serial: ...XYZ -> http://172.2X.1YZ.51:8080
+      GoPro1XAL:
+        connection: "usb"
+        serial: "C3521324610794"     # -> http://172.27.194.51:8080
+        url: ""                      # optional: explicit URL overrides serial
+        video_preset_group: -1       # -1 = leave camera mode alone
+
+      GoPro2XAL:
+        connection: "usb"
+        serial: "C3521324610737"     # -> http://172.27.137.51:8080
+        url: ""
+        video_preset_group: -1
+
+      # --- Wi-Fi (COHN: Camera On the Home Network) -------------------------
+      # Provision once with tools/provision_cohn.py, then switch a camera to:
+      #
+      # GoPro2XAL:
+      #   connection: "cohn"
+      #   host: "192.168.50.12"      # camera IP on your router (reserve it in DHCP)
+      #   port: 443
+      #   video_preset_group: -1
+      #   # username / password / cert_path go in the secrets file
+      #
+      # --- More cameras: add the name to camera_names and an entry here -----
+      # GoPro3XAL:
+      #   connection: "usb"
+      #   serial: "C35213246XXXXX"

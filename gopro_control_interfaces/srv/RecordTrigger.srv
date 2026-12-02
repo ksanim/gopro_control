@@ -1,0 +1,10 @@
+# Start or stop recording on all configured cameras.
+---
+bool success                          # true if every online camera acknowledged
+string message                        # human-readable summary
+builtin_interfaces/Time trigger_time  # taken before any command was sent
+
+# Per-camera results; all arrays have the same length and order.
+string[] camera_names
+bool[] camera_ok
+builtin_interfaces/Time[] ack_times   # when each camera acknowledged (zero if failed)

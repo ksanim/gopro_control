@@ -1,0 +1,6 @@
+# COHN credentials and certificates: never commit
+cameras_secrets.yaml
+*.crt
+*.key
+cohn_db.json
+__pycache__/
